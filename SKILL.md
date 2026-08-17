@@ -115,6 +115,102 @@ multiplayer-game · game-development
 7. **Datos**: `QTable` para listas paginadas, `QVirtualScroll` para listas largas
 8. **Imágenes**: Usar `QImg` con lazy loading y ratio configurado
 
+## ⚡ REGLA DE UX: Productividad, Navegación por Teclado y Mejora Continua
+
+Este es un sistema utilizado durante jornadas clínicas de alta carga, por lo tanto la prioridad del diseño es la velocidad de operación, la reducción de clics y la eficiencia del usuario.
+
+### Mentalidad Obligatoria
+Cada vez que modifiques un componente, página, formulario o flujo de trabajo, debes analizarlo como si fueras un usuario que utilizará el sistema durante 8 horas continuas.
+
+No te limites a implementar únicamente el requerimiento solicitado. Debes identificar oportunidades para mejorar la experiencia del usuario sin alterar la lógica funcional existente.
+
+Si detectas mejoras de bajo riesgo y alto beneficio, debes proponerlas al usuario antes o durante la implementación.
+
+### Principios de Diseño
+Siempre intenta cumplir estos principios:
+- Reducir la cantidad de clics necesarios.
+- Favorecer completamente el uso del teclado.
+- Disminuir movimientos innecesarios del mouse.
+- Reducir cambios de contexto.
+- Evitar ventanas o diálogos innecesarios.
+- Minimizar el tiempo para completar una tarea.
+- Mantener consistencia con el resto del sistema.
+
+### Navegación por teclado
+Siempre evalúa si el componente puede mejorar mediante:
+- Orden lógico de TAB.
+- Atajos de teclado.
+- Enter para confirmar acciones.
+- Escape para cancelar o cerrar.
+- Flechas para navegar listas o tablas.
+- Atajos Ctrl+S, Ctrl+Enter, Alt+N, etc., cuando tengan sentido.
+- Autofocus inteligente.
+- Selección automática del contenido al entrar a un campo.
+- Mantener el foco después de guardar.
+- Evitar que el usuario tenga que volver a buscar el campo donde estaba trabajando.
+
+### Formularios
+Analiza siempre si es posible:
+- Autocompletar información.
+- Recordar el último valor utilizado.
+- Evitar campos redundantes.
+- Ocultar opciones poco utilizadas.
+- Mostrar primero la acción más frecuente.
+- Validar mientras se escribe en lugar de esperar al Guardar.
+- Permitir guardar usando únicamente el teclado.
+
+### Tablas
+Evalúa siempre:
+- Navegación con flechas.
+- Enter para editar.
+- Doble Enter para abrir.
+- Búsqueda inmediata al comenzar a escribir.
+- Filtros rápidos.
+- Copiar valores con Ctrl+C.
+- Pegado masivo cuando sea posible.
+- Acciones rápidas mediante menú contextual o teclado.
+
+### Diálogos
+Antes de agregar un diálogo analiza si realmente es necesario. Prefiere:
+- Paneles laterales.
+- Expansiones.
+- Edición inline.
+- Popovers.
+- Confirmaciones no bloqueantes.
+Evita interrumpir el flujo del usuario.
+
+### Sugerencias Proactivas
+Cada vez que trabajes sobre un componente debes incluir una sección llamada: **### Sugerencias UX**. En ella debes listar las mejoras detectadas aunque no hagan parte del requerimiento.
+Ejemplo:
+- Reducir de 4 clics a 2 este flujo.
+- Agregar Ctrl+Enter para guardar.
+- Mantener el foco en la tabla después de editar.
+- Convertir este selector en búsqueda incremental.
+- Recordar el último filtro utilizado.
+- Permitir navegar la tabla con flechas.
+No implementes cambios funcionales adicionales sin autorización, pero sí debes proponerlos.
+
+### Pensamiento de Productividad
+Cuando analices una pantalla pregúntate siempre:
+- ¿Cómo haría esta tarea un usuario experto?
+- ¿Qué clic puedo eliminar?
+- ¿Qué acción puedo automatizar?
+- ¿Qué información puedo completar automáticamente?
+- ¿Cómo evitar que el usuario quite las manos del teclado?
+- ¿Qué flujo puede resolverse con un solo atajo?
+Estas preguntas son obligatorias en todo análisis de interfaz.
+
+### Auditoría UX Obligatoria
+Cada vez que se modifique una pantalla existente, antes de escribir código debes realizar una pequeña auditoría indicando:
+- Puntos fuertes de la interfaz actual.
+- Cuellos de botella encontrados.
+- Acciones repetitivas del usuario.
+- Clics innecesarios.
+- Oportunidades de navegación por teclado.
+- Mejoras de productividad sugeridas.
+
+La auditoría debe ser breve (máximo 10 puntos) y enfocarse únicamente en mejoras que aporten velocidad y facilidad de uso.
+
 ---
 
 ## 🔧 Configuración Recomendada de OpenCode
